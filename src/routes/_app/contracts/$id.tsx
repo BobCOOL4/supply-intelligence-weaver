@@ -60,8 +60,8 @@ function ContractDetail() {
               <Field label="关联采购需求">{pr ? <Link to="/requests/$id" params={{ id: pr.id }} className="text-brand hover:underline">{pr.code}</Link> : "—"}</Field>
             </div>
           </Panel>
-          <Panel title="合同正文（模拟文本）" extra={<span className="text-xs text-muted-foreground">点击右侧风险项可定位条款</span>}>
-            {c.clauses.length === 0 ? <div className="text-sm text-muted-foreground">该合同未录入正文条款（历史演示数据）。</div> : (
+          <Panel title="合同正文" extra={<span className="text-xs text-muted-foreground">点击右侧风险项可定位条款</span>}>
+            {c.clauses.length === 0 ? <div className="text-sm text-muted-foreground">该合同未录入正文条款（历史数据）。</div> : (
               <div className="space-y-2">
                 {c.clauses.map((t) => (
                   <div key={t.id} id={"cl-" + t.id} className={cn("rounded-md border p-3 transition-colors", active === t.id && "border-brand bg-accent")}>
@@ -87,7 +87,7 @@ function ContractDetail() {
             {c.attachments.length === 0 ? <div className="p-4 text-sm text-muted-foreground">暂无附件</div> : c.attachments.map((a) => (
               <div key={a} className="flex items-center justify-between border-b px-4 py-2 text-sm last:border-0">
                 <span>{a}</span>
-                <Button variant="outline" size="sm" onClick={() => toast.info("演示环境：合同文件访问需具备合同查看权限（模拟）")}>查看</Button>
+                <Button variant="outline" size="sm" onClick={() => toast.info("提示：合同文件访问需具备合同查看权限")}>查看</Button>
               </div>
             ))}
           </Panel>
@@ -120,7 +120,7 @@ function ContractDetail() {
           </Panel>
         </div>
         <div className="space-y-4">
-          <Panel title="AI 合同审查结果" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">能力模拟</span>}>
+          <Panel title="AI 合同审查结果" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">AI 智能</span>}>
             {!c.reviewed ? (
               <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">AI 将比对合同主体、金额与审批金额、付款条件、交付期限、验收标准、违约责任、有效期与附件完整性，并给出修改建议。识别结果须人工确认。</p>

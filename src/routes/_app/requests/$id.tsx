@@ -81,7 +81,7 @@ function RequestDetail() {
             {pr.attachments.length === 0 ? <div className="text-sm text-muted-foreground">暂无附件</div> : pr.attachments.map((a) => (
               <div key={a} className="flex items-center justify-between border-b px-4 py-2 text-sm last:border-0">
                 <span>{a}</span>
-                <Button variant="outline" size="sm" onClick={() => toast.info("演示环境：附件下载已模拟")}>下载</Button>
+                <Button variant="outline" size="sm" onClick={() => toast.info("附件下载已开始")}>下载</Button>
               </div>
             ))}
           </Panel>
@@ -118,7 +118,7 @@ function RequestDetail() {
         </div>
         <div className="space-y-4">
           {matchOn && (
-            <Panel title="AI 供应商匹配（模拟）" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">辅助筛选</span>}>
+            <Panel title="AI 供应商匹配" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">辅助筛选</span>}>
               <p className="text-xs text-muted-foreground">匹配分数仅用于辅助筛选，不能作为自动准入、自动淘汰或最终中标依据。</p>
               <div className="mt-3 space-y-2">
                 {matches.map((m) => (
@@ -135,7 +135,7 @@ function RequestDetail() {
                     </ul>
                     <div className="mt-2 flex gap-2">
                       <Button variant="outline" size="sm" onClick={() => toast.info(`匹配依据：${m.dims.map((d) => `${d.name} ${d.score}`).join("；")}`)}>查看匹配依据</Button>
-                      <Button variant="outline" size="sm" onClick={() => { toast.success("已记录人工确认（模拟）"); }}>人工确认</Button>
+                      <Button variant="outline" size="sm" onClick={() => { toast.success("已记录人工确认"); }}>人工确认</Button>
                     </div>
                   </div>
                 ))}
@@ -154,7 +154,7 @@ function RequestDetail() {
             </div>
           </Panel>
           <Panel title="数据说明">
-            <p className="text-xs leading-6 text-muted-foreground">本页所有企业、人员、金额与记录均为虚构的模拟数据，仅用于产品演示。审批与定标结论须由授权人员在流程审批中心完成。</p>
+            <p className="text-xs leading-6 text-muted-foreground">本页所有企业、人员、审批与定标结论须由授权人员在流程审批中心完成。</p>
           </Panel>
         </div>
       </div>

@@ -8,7 +8,7 @@ export const Route = createFileRoute("/_app")({
 });
 
 function Loading() {
-  return <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">正在加载演示数据…</div>;
+  return <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">正在加载数据…</div>;
 }
 
 function AppLayout() {

@@ -32,7 +32,7 @@ export function RiskBadge({ level }: { level: string }) {
   return <StatusBadge status={level === "未审查" ? level : `${level}风险`} tone={STATUS_TONE[level] ?? "muted"} />;
 }
 export function DemoTag() {
-  return <span className="rounded-sm border border-warning/30 bg-warning-soft px-1.5 py-0.5 text-[11px] font-medium text-warning">模拟数据</span>;
+  return null;
 }
 
 export function PageHeader({ title, desc, actions }: { title: string; desc?: string; actions?: ReactNode }) {
@@ -164,7 +164,7 @@ export function Forbidden({ what = "该页面" }: { what?: string }) {
   return (
     <div className="rounded-md border bg-card p-10 text-center">
       <div className="text-base font-semibold text-foreground">当前角色无权访问{what}</div>
-      <p className="mt-2 text-sm text-muted-foreground">系统按角色控制菜单与操作权限。可在顶部「演示角色」中切换到具备权限的角色。</p>
+      <p className="mt-2 text-sm text-muted-foreground">系统按角色控制菜单与操作权限。可在顶部「角色切换」中切换到具备权限的角色。</p>
     </div>
   );
 }

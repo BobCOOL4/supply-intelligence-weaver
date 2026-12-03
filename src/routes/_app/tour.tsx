@@ -6,7 +6,7 @@ import { PageHeader, Panel, StatusBadge, DemoTag } from "@/components/biz/common
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app/tour")({
-  head: () => pageHead("产品演示导览", "十六步完整业务闭环演示：从采购需求到合同审核与驾驶舱更新。"),
+  head: () => pageHead("业务流程导览", "十六步完整业务闭环：从采购需求到合同审核与驾驶舱更新。"),
   component: Tour,
 });
 
@@ -45,13 +45,13 @@ function Tour() {
     { t: "提交采购审批", d: "保存并提交审批，生成审批流程。", ok: done.created, who: "采购专员", go: goPR },
     { t: "审批人员完成审批", d: "切换到项目负责人、采购经理角色，在流程审批中心通过审批。", ok: done.approved, who: "项目负责人 / 采购经理", go: goApprovals },
     { t: "系统匹配供应商", d: "在需求详情页点击「智能匹配供应商」，查看匹配分、匹配原因与需人工核实项。", ok: done.approved, who: "采购专员", go: goPR },
-    { t: "创建询价单并邀请供应商", d: "选择该需求与 3 家供应商，生成询价单并发送询价邀请（模拟）。", ok: done.invited, who: "采购专员", go: goRFQNew },
-    { t: "三家供应商提交报价", d: "在报价页分别录入成都华建、四川宏远、成都兴业的报价，含运输、装卸、税率与付款条件差异。", ok: done.quoted, who: "采购专员（模拟供应商）", go: goRFQ },
+    { t: "创建询价单并邀请供应商", d: "选择该需求与 3 家供应商，生成询价单并发送询价邀请。", ok: done.invited, who: "采购专员", go: goRFQNew },
+    { t: "三家供应商提交报价", d: "在报价页分别录入成都华建、四川宏远、成都兴业的报价，含运输、装卸、税率与付款条件差异。", ok: done.quoted, who: "采购专员", go: goRFQ },
     { t: "报价结构化展示", d: "使用「AI 报价结构化」解析报价文件，确认低置信字段后写入报价。", ok: done.parsed, who: "采购专员", go: goRFQ },
     { t: "AI 辅助分析报价差异", d: "点击「AI 分析报价」，查看价格、规格、交付、付款与异常提示分析。", ok: done.analyzed, who: "采购专员", go: goRFQ },
     { t: "查看同口径比价报告", d: "在「同口径比价」查看含税/不含税单价、综合采购成本与偏差对比。", ok: done.quoted, who: "采购专员", go: goRFQ },
     { t: "人工确认采购建议", d: "确认 AI 建议后提交「询价结果确认」，由采购经理审批确认。", ok: done.confirmed, who: "采购经理", go: goRFQ },
-    { t: "生成模拟合同", d: "定标后点击「生成模拟合同」，合同金额按已确认的综合采购成本生成。", ok: done.contract, who: "采购专员", go: goRFQ },
+    { t: "生成合同", d: "定标后点击「生成合同」，合同金额按已确认的综合采购成本生成。", ok: done.contract, who: "采购专员", go: goRFQ },
     { t: "AI 对合同进行风险审查", d: "在合同详情页点击「AI 合同审查」，逐项确认风险并定位对应条款。", ok: done.reviewed, who: "采购专员", go: goContract },
     { t: "相关角色完成合同审核", d: "依次由采购经理、法务人员、集团管理人员完成审核。", ok: done.signed, who: "采购经理 / 法务 / 集团管理人员", go: goApprovals },
     { t: "驾驶舱数据同步更新", d: "返回工作台，查看采购金额、合同执行中、风险预警等指标同步变化。", ok: done.signed, who: "集团管理人员", go: goDashboard },
@@ -60,10 +60,10 @@ function Tour() {
 
   return (
     <div>
-      <PageHeader title="产品演示导览" desc="成都某工程项目商品混凝土采购：C40、2000m³、7 天交付、3 家供应商。所有企业、人员、报价与记录均为虚构模拟数据。" actions={<DemoTag />} />
-      <Panel title={`演示进度 ${doneCount} / ${steps.length}`} className="mb-4">
+      <PageHeader title="业务流程导览" desc="成都某工程项目商品混凝土采购：C40、2000m³、7 天交付、3 家供应商。所有企业、人员、报价与记录均" actions={<DemoTag />} />
+      <Panel title={`流程进度 ${doneCount} / ${steps.length}`} className="mb-4">
         <div className="h-2 w-full rounded-full bg-muted"><div className="h-2 rounded-full bg-brand transition-all" style={{ width: `${(doneCount / steps.length) * 100}%` }} /></div>
-        <p className="mt-2 text-xs text-muted-foreground">进度按当前演示数据实时计算。可在页脚「重置演示数据」后从头演示。</p>
+        <p className="mt-2 text-xs text-muted-foreground">进度按当前业务数据实时计算。可在页脚「重置数据」后从头开始。</p>
       </Panel>
       <div className="grid gap-3 md:grid-cols-2">
         {steps.map((s, i) => (
@@ -81,7 +81,7 @@ function Tour() {
           </div>
         ))}
       </div>
-      <Panel title="三组预置报价（模拟）" className="mt-4">
+      <Panel title="三组供应商报价" className="mt-4">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-sm">
             <thead><tr>{["供应商", "含税单价", "税率", "运输费用", "装卸费用", "付款条件", "交付周期", "技术偏差"].map((h) => <th key={h} className="whitespace-nowrap border-b bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground">{h}</th>)}</tr></thead>

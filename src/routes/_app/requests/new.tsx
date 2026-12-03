@@ -117,7 +117,7 @@ function NewRequest() {
           </Panel>
           {err && <div className="rounded-md border border-destructive/30 bg-danger-soft px-3 py-2 text-sm text-destructive">{err}</div>}
         </div>
-        <Panel title="AI 需求标准化助手" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">能力模拟</span>}>
+        <Panel title="AI 需求标准化助手" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">AI 智能</span>}>
           <p className="text-xs text-muted-foreground">输入自然语言采购描述，AI 提取结构化参数并提示缺失项；结果需人工确认后方可填入表单。</p>
           <textarea rows={4} value={aiText} onChange={(e) => setAiText(e.target.value)} className={cn(inputCls, "mt-2 h-auto py-2")} />
           <div className="mt-2 flex gap-2">

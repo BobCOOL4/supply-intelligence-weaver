@@ -72,7 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           );
         })}
       </div>
-      <Link to="/tour" className="m-2 flex items-center gap-2 rounded-sm border border-sidebar-border px-3 py-2 text-xs hover:bg-sidebar-accent"><BookOpen className="size-4" /> 产品演示导览（16 步）</Link>
+      <Link to="/tour" className="m-2 flex items-center gap-2 rounded-sm border border-sidebar-border px-3 py-2 text-xs hover:bg-sidebar-accent"><BookOpen className="size-4" /> 业务流程导览（16 步）</Link>
     </nav>
   );
 
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b bg-card px-3 sm:px-5">
           <button className="lg:hidden" onClick={() => setMobileNav(true)} aria-label="打开导航"><Menu className="size-5" /></button>
           <div className="hidden min-w-0 xl:block">
-            <div className="truncate text-sm font-medium text-foreground">{org?.name ?? "中建西部建设集团（演示组织）"}</div>
+            <div className="truncate text-sm font-medium text-foreground">{org?.name ?? "Atlas Meridian Holdings 集团"}</div>
             <div className="text-[11px] text-muted-foreground">组织级数据隔离 · 当前数据范围：全部项目</div>
           </div>
           <div className="relative ml-auto w-full max-w-xs">
@@ -124,11 +124,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <div className="flex size-8 items-center justify-center rounded-full bg-primary text-sm text-primary-foreground">{user.name.slice(0, 1)}</div>
               <div className="hidden text-left leading-tight sm:block">
                 <div className="text-sm font-medium">{user.name}</div>
-                <div className="text-[11px] text-brand">演示角色：{roleLabel(user.role)}</div>
+                <div className="text-[11px] text-brand">当前角色：{roleLabel(user.role)}</div>
               </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel className="flex items-center gap-1.5"><UserCog className="size-4" /> 切换演示角色</DropdownMenuLabel>
+              <DropdownMenuLabel className="flex items-center gap-1.5"><UserCog className="size-4" /> 切换角色</DropdownMenuLabel>
               {ROLES.map((r) => (
                 <DropdownMenuItem key={r.id} onClick={() => { actions.switchRole(r.id as RoleId); toast.success(`已切换为「${r.label}」`); }} className={cn(r.id === user.role && "font-semibold text-brand")}>
                   {r.label}{r.id === user.role && " ✓"}
@@ -139,12 +139,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </DropdownMenuContent>
           </DropdownMenu>
         </header>
-        <div className="border-b bg-warning-soft px-5 py-1 text-xs text-warning">演示环境 · 本系统使用模拟数据，不连接真实企业采购、财务、合同或 ERP 系统</div>
         <main className="flex-1 p-3 sm:p-5">{children}</main>
         <footer className="flex flex-wrap items-center justify-between gap-2 border-t bg-card px-5 py-2 pr-44 text-xs text-muted-foreground">
-          <span>AI供应智能核算系统 V1.0 Demo · 数据更新时间：实时（本地模拟）· 系统状态：<span className="text-success">正常</span></span>
-          <Confirm title="重置演示数据？" desc="将清除所有新增和修改的数据，恢复为初始演示数据。此操作不可撤销。" danger onConfirm={() => { actions.reset(); toast.success("演示数据已重置"); }}
-            trigger={<button className="flex items-center gap-1 hover:text-foreground"><RotateCcw className="size-3" /> 重置演示数据</button>} />
+          <span>AI供应智能核算系统 V1.0 · 数据更新时间：实时· 系统状态：<span className="text-success">正常</span></span>
+          <Confirm title="重置系统数据？" desc="将清除所有新增和修改的数据，恢复为初始数据。此操作不可撤销。" danger onConfirm={() => { actions.reset(); toast.success("数据已重置"); }}
+            trigger={<button className="flex items-center gap-1 hover:text-foreground"><RotateCcw className="size-3" /> 重置数据</button>} />
         </footer>
       </div>
       <Assistant open={assistant} setOpen={setAssistant} />

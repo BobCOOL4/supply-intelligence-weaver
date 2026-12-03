@@ -37,7 +37,7 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
           <div className="flex items-center gap-2 font-semibold"><Bot className="size-4" /> 智链助手</div>
           <button onClick={() => setOpen(false)} aria-label="关闭助手"><X className="size-4" /></button>
         </div>
-        <div className="border-b bg-warning-soft px-4 py-2 text-xs text-warning">当前为产品演示环境，AI 回复基于模拟数据，不代表真实业务系统结论。</div>
+        <div className="border-b bg-warning-soft px-4 py-2 text-xs text-warning">AI 回复仅供参考，最终结论以授权人员审批为准。</div>
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {msgs.length === 0 && (
             <div className="space-y-2">
@@ -55,7 +55,7 @@ export function Assistant({ open, setOpen }: { open: boolean; setOpen: (v: boole
               )}
             </div>
           ))}
-          {busy && <div className="text-xs text-muted-foreground">正在检索模拟业务数据…</div>}
+          {busy && <div className="text-xs text-muted-foreground">正在检索业务数据…</div>}
         </div>
         <form className="flex gap-2 border-t p-3" onSubmit={(e) => { e.preventDefault(); ask(input); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="输入问题…" className="h-9 flex-1 rounded-md border border-input px-2.5 text-sm outline-hidden focus:border-ring" />

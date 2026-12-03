@@ -99,7 +99,7 @@ export function analyzeQuotes(rfq: RFQ, pr: PurchaseRequest, db: DB) {
       findings: rows.map((r) => `${r.s?.name}：${r.q.days} 天${reqDays && r.q.days > reqDays ? "，⚠ 超出需求交付周期" : "，满足要求"}`) },
     { title: "付款条件分析", basis: "依据：报价付款条件；《合同管理制度》第三章第十一条（预付不超过 30%）",
       findings: rows.map((r) => `${r.s?.name}：${r.q.payment}${/预付/.test(r.q.payment) ? "，涉及预付款，需提供等额银行保函" : "，账期对资金占用有利"}`) },
-    { title: "历史价格参考", basis: hist.length ? `依据：系统内 ${hist.length} 条同规格历史成交记录（模拟数据）` : "依据：系统内历史成交记录",
+    { title: "历史价格参考", basis: hist.length ? `依据：系统内 ${hist.length} 条同规格历史成交记录` : "依据：系统内历史成交记录",
       findings: hist.length ? [...hist.map((h) => `${h.date} ${h.supplier} ${h.spec} 成交单价 ${fmtMoney(h.unitPrice)}`), `历史均价 ${fmtMoney(Math.round(avgHist * 100) / 100)}`] : ["暂无可用历史价格数据"] },
     { title: "潜在异常报价提示", basis: "规则：单价偏离历史均价 ±8% 或偏离本轮均价 ±10% 提示",
       findings: (() => {
@@ -209,7 +209,7 @@ export function assistantAnswer(q: string, db: DB, role: RoleId | undefined): { 
   }
   const k = searchKnowledge(q, db, role);
   if (k.hits.length) return { text: k.hits.map((h) => `· ${h.content}`).join("\n"), sources: k.hits.map((h) => `《${h.doc.title}》${h.no}`) };
-  return { text: "当前模拟数据与知识库中未找到相关依据，建议联系业务部门确认。", sources: [] };
+  return { text: "当前业务数据与知识库中未找到相关依据，建议联系业务部门确认。", sources: [] };
 }
 
 export const roleName = (r: RoleId) => ROLES.find((x) => x.id === r)?.label ?? r;

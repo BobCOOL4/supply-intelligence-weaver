@@ -85,7 +85,7 @@ function Approvals() {
           </Panel>
         </TabsContent>
       </RTabs>
-      <p className="mt-2 text-xs text-muted-foreground">提示：可在顶部「演示角色」中切换到当前节点的处理人角色，体验完整审批链路。所有审批操作均写入审计日志。</p>
+      <p className="mt-2 text-xs text-muted-foreground">提示：可在顶部「角色切换」中切换到当前节点的处理人角色，体验完整审批链路。所有审批操作均写入审计日志。</p>
 
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="sm:max-w-2xl">

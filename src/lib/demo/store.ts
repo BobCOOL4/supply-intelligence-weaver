@@ -5,7 +5,7 @@ import { roleLabel } from "./roles";
 import { quoteCost } from "./calc";
 import { reviewContract } from "./ai";
 
-const KEY = "ai-supply-accounting-demo-v1";
+const KEY = "ai-supply-accounting-v2";
 const serverState = createSeed();
 let state: DB = serverState;
 let loaded = false;
@@ -82,7 +82,7 @@ export const actions = {
     update((d) => {
       const u = d.users.find((x) => x.role === role && x.status === "启用");
       if (u) d.sessionUserId = u.id;
-      audit(d, "系统", `切换演示角色为 ${roleLabel(role)}`);
+      audit(d, "系统", `切换角色为 ${roleLabel(role)}`);
     });
   },
   logout() {
@@ -96,7 +96,7 @@ export const actions = {
     update((d) => {
       Object.assign(d, createSeed());
       d.sessionUserId = keep;
-      audit(d, "系统", "重置演示数据");
+      audit(d, "系统", "重置数据");
     });
   },
 
@@ -281,7 +281,7 @@ export const actions = {
         id, code: `HT-${new Date().getFullYear()}-${d.seq}`, name: `${pr.title}合同`, supplierId: s.id, projectId: pr.projectId, prId: pr.id, rfqId: r.id,
         amount: total, signDate: now().slice(0, 10), validUntil: "", status: "草稿", risk: "未审查", payment: q.payment, delivery: `${q.days} 天内`, liability: "按行业惯例",
         clauses: [
-          { id: "t1", title: "第一条 合同主体", text: `甲方：中建西部建设集团（演示组织）${pr.dept}；乙方：${s.name.replace("有限公司", "公司")}。` },
+          { id: "t1", title: "第一条 合同主体", text: `甲方：Atlas Meridian Holdings 集团${pr.dept}；乙方：${s.name.replace("有限公司", "公司")}。` },
           { id: "t2", title: "第二条 标的与数量", text: `${item?.name ?? ""} ${item?.spec ?? ""}，数量 ${item?.qty ?? 0}${item?.unit ?? ""}，交付地点：${pr.location}。` },
           { id: "t3", title: "第三条 合同金额", text: `合同总价（含税）为人民币 ${total.toLocaleString("zh-CN")} 元，含运输及装卸费用。` },
           { id: "t4", title: "第四条 付款方式", text: `${q.payment}。` },

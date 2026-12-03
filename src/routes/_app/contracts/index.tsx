@@ -29,7 +29,7 @@ function Contracts() {
   return (
     <div>
       <PageHeader title="合同与风险管理" desc="合同台账、AI 辅助风险审查、法务审核与授权审批。"
-        actions={can(user?.role, "contract.manage") ? <Button variant="outline" onClick={() => toast.info("演示环境：请从已定标询价单生成合同，或上传合同文件（模拟）")}><Upload /> 上传合同（模拟）</Button> : null} />
+        actions={can(user?.role, "contract.manage") ? <Button variant="outline" onClick={() => toast.info("提示：请从已定标询价单生成合同，或上传合同文件")}><Upload /> 上传合同</Button> : null} />
       <Panel bodyClass="p-0">
         <div className="grid gap-2 border-b p-3 md:grid-cols-4">
           <div className="relative md:col-span-2">

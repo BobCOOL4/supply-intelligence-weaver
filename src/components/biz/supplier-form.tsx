@@ -18,7 +18,7 @@ export function SupplierForm({ data, isNew, onClose }: { data: Supplier; isNew: 
     if (!s.city.trim()) return setErr("请填写注册城市");
     if (s.categories.length === 0) return setErr("请至少选择一类经营类别");
     setErr("");
-    actions.saveSupplier({ ...s, creditCode: s.creditCode || "DEMO" + Math.abs(s.name.length * 7919 + s.city.length * 104729).toString().padStart(14, "0").slice(0, 14) }, isNew);
+    actions.saveSupplier({ ...s, creditCode: s.creditCode || "ATM" + Math.abs(s.name.length * 7919 + s.city.length * 104729).toString().padStart(14, "0").slice(0, 14) }, isNew);
     toast.success(isNew ? "已新增供应商并发起准入审批" : "供应商资料已更新");
     onClose();
   };
@@ -31,7 +31,7 @@ export function SupplierForm({ data, isNew, onClose }: { data: Supplier; isNew: 
         </DialogHeader>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="企业名称 *"><input value={s.name} onChange={(e) => set("name", e.target.value)} className={inputCls} /></Field>
-          <Field label="统一社会信用代码"><input value={s.creditCode} onChange={(e) => set("creditCode", e.target.value)} className={inputCls} placeholder="系统自动生成演示编号" /></Field>
+          <Field label="统一社会信用代码"><input value={s.creditCode} onChange={(e) => set("creditCode", e.target.value)} className={inputCls} placeholder="系统自动生成编号" /></Field>
           <Field label="企业类型"><Select value={s.type} onChange={(v) => set("type", v)} options={["有限责任公司", "股份有限公司", "国有企业", "个体工商户"]} /></Field>
           <Field label="注册区域"><Select value={s.region} onChange={(v) => set("region", v)} options={["西南", "西北", "华东", "华北"]} /></Field>
           <Field label="注册城市 *"><input value={s.city} onChange={(e) => set("city", e.target.value)} className={inputCls} /></Field>

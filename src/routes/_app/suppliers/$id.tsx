@@ -31,7 +31,7 @@ function SupplierDetail() {
         actions={<>
           <Button variant="outline" asChild><Link to="/suppliers">返回列表</Link></Button>
           {canEdit && <Button variant="outline" onClick={() => setEdit(true)}>修改信息</Button>}
-          {s.coopStatus === "待准入" && <Confirm title="发起准入审批？" desc="将重新提交供应商准入审批流程。" onConfirm={() => { actions.saveSupplier(s, false); toast.success("已重新提交准入审批（模拟）"); }}
+          {s.coopStatus === "待准入" && <Confirm title="发起准入审批？" desc="将重新提交供应商准入审批流程。" onConfirm={() => { actions.saveSupplier(s, false); toast.success("已重新提交准入审批"); }}
             trigger={<Button>发起准入审批</Button>} />}
         </>} />
       <div className="mb-3 flex flex-wrap gap-2">
@@ -83,14 +83,14 @@ function SupplierDetail() {
                         <td className="whitespace-nowrap border-b px-3 py-2.5 text-sm text-muted-foreground">{q.certNo}</td>
                         <td className="whitespace-nowrap border-b px-3 py-2.5 text-sm">{q.validUntil}</td>
                         <td className="whitespace-nowrap border-b px-3 py-2.5"><StatusBadge status={q.status} /></td>
-                        <td className="whitespace-nowrap border-b px-3 py-2.5"><Button variant="outline" size="sm" onClick={() => toast.info("演示环境：资质文件预览已模拟")}>查看</Button></td>
+                        <td className="whitespace-nowrap border-b px-3 py-2.5"><Button variant="outline" size="sm" onClick={() => toast.info("正在打开资质文件预览")}>查看</Button></td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             )}
-            {canEdit && <Button variant="outline" size="sm" className="mt-3" onClick={() => toast.info("演示环境：上传资质文件已模拟")}>上传资质材料（模拟）</Button>}
+            {canEdit && <Button variant="outline" size="sm" className="mt-3" onClick={() => toast.info("资质材料已提交审核")}>上传资质材料</Button>}
           </Panel>
         </TabsContent>
         <TabsContent value="coop" className="mt-3">

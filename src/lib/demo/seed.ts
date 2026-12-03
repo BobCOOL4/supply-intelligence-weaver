@@ -4,7 +4,7 @@ const q = (name: string, certNo: string, validUntil: string, status: "有效" | 
 
 function sup(p: Partial<Supplier> & Pick<Supplier, "id" | "name" | "categories" | "region" | "city">): Supplier {
   return {
-    creditCode: "DEMO" + p.id.toUpperCase().padStart(14, "0"),
+    creditCode: "ATM" + p.id.toUpperCase().padStart(14, "0"),
     type: "有限责任公司",
     qualStatus: "有效",
     coopStatus: "合作中",
@@ -12,16 +12,16 @@ function sup(p: Partial<Supplier> & Pick<Supplier, "id" | "name" | "categories" 
     coopCount: 6,
     perf: "良好",
     risk: "低",
-    intro: "演示企业，专注工程建设物资供应。",
+    intro: "区域优质企业，专注工程建设物资供应。",
     contact: "王经理",
     phone: "13800001234",
     scale: "200-500 人",
     scope: p.categories.join("、") + "的生产与销售",
     capacity: "月供应能力稳定",
     quals: [
-      q("营业执照", "演示-YYZZ-" + p.id, "长期"),
-      q("质量管理体系认证 ISO9001", "演示-QMS-" + p.id, "2027-08-31"),
-      q("安全生产许可证", "演示-AQ-" + p.id, "2027-05-30"),
+      q("营业执照", "ATM-YYZZ-" + p.id, "长期"),
+      q("质量管理体系认证 ISO9001", "ATM-QMS-" + p.id, "2027-08-31"),
+      q("安全生产许可证", "ATM-AQ-" + p.id, "2027-05-30"),
     ],
     history: [],
     risks: [],
@@ -40,7 +40,7 @@ export function createSeed(): DB {
     seq: 100,
     sessionUserId: null,
     orgs: [
-      { id: "o1", name: "中建西部建设集团（演示组织）", type: "集团" },
+      { id: "o1", name: "Atlas Meridian Holdings 集团", type: "集团" },
       { id: "o2", name: "西南分公司", type: "分公司", parentId: "o1" },
       { id: "o3", name: "西北分公司", type: "分公司", parentId: "o1" },
       { id: "o4", name: "成都天府新区综合体项目部", type: "项目部", parentId: "o2" },
@@ -118,8 +118,8 @@ export function createSeed(): DB {
     suppliers: [
       sup({
         id: "s1", name: "成都华建建材有限公司", categories: ["混凝土", "砂石骨料"], region: "西南", city: "成都", rating: 4.6, coopCount: 14,
-        intro: "成都本地商品混凝土生产企业（演示数据），拥有 3 个搅拌站。", scale: "500-1000 人", capacity: "日供应能力 3000m³，自有泵车 12 台",
-        quals: [q("营业执照", "演示-YYZZ-s1", "长期"), q("预拌混凝土专业承包资质", "演示-ZZ-s1", "2028-03-31"), q("质量管理体系认证 ISO9001", "演示-QMS-s1", "2027-09-30"), q("安全生产许可证", "演示-AQ-s1", "2027-06-30")],
+        intro: "成都本地商品混凝土生产企业，拥有 3 个搅拌站。", scale: "500-1000 人", capacity: "日供应能力 3000m³，自有泵车 12 台",
+        quals: [q("营业执照", "ATM-YYZZ-s1", "长期"), q("预拌混凝土专业承包资质", "ATM-ZZ-s1", "2028-03-31"), q("质量管理体系认证 ISO9001", "ATM-QMS-s1", "2027-09-30"), q("安全生产许可证", "ATM-AQ-s1", "2027-06-30")],
         history: [
           { project: "成都东部新区学校项目", material: "商品混凝土", spec: "C40", amount: 1425000, unitPrice: 475, date: "2026-06-15", rating: 4.7, note: "按期交付" },
           { project: "成都天府新区综合体项目一期", material: "商品混凝土", spec: "C40", amount: 2010000, unitPrice: 482, date: "2026-09-10", rating: 4.5, note: "一次泵送延误 2 小时" },
@@ -127,21 +127,21 @@ export function createSeed(): DB {
       }),
       sup({
         id: "s2", name: "四川宏远混凝土有限公司", categories: ["混凝土"], region: "西南", city: "德阳", rating: 4.1, coopCount: 7,
-        intro: "川西地区混凝土企业（演示数据）。", capacity: "日供应能力 2000m³，运距较远", risk: "中",
-        quals: [q("营业执照", "演示-YYZZ-s2", "长期"), q("预拌混凝土专业承包资质", "演示-ZZ-s2", "2027-01-15", "即将到期"), q("质量管理体系认证 ISO9001", "演示-QMS-s2", "2027-04-30")],
+        intro: "川西地区混凝土企业。", capacity: "日供应能力 2000m³，运距较远", risk: "中",
+        quals: [q("营业执照", "ATM-YYZZ-s2", "长期"), q("预拌混凝土专业承包资质", "ATM-ZZ-s2", "2027-01-15", "即将到期"), q("质量管理体系认证 ISO9001", "ATM-QMS-s2", "2027-04-30")],
         qualStatus: "即将到期", risks: ["预拌混凝土专业承包资质将于 2027-01-15 到期"],
         history: [{ project: "德阳物流园项目", material: "商品混凝土", spec: "C40", amount: 920000, unitPrice: 460, date: "2026-04-20", rating: 4.0, note: "运距长，坍落度损失偏大" }],
       }),
       sup({
         id: "s3", name: "成都兴业新材料有限公司", categories: ["混凝土", "水泥"], region: "西南", city: "成都", rating: 4.3, coopCount: 5,
-        intro: "成都新型建材企业（演示数据），小规模纳税人。", scale: "100-200 人", capacity: "日供应能力 1500m³",
+        intro: "成都新型建材企业，小规模纳税人。", scale: "100-200 人", capacity: "日供应能力 1500m³",
         history: [{ project: "成都高新区厂房项目", material: "商品混凝土", spec: "C35", amount: 680000, unitPrice: 455, date: "2026-07-08", rating: 4.3, note: "质量稳定" }],
       }),
       sup({ id: "s4", name: "重庆渝钢物资贸易有限公司", categories: ["钢材"], region: "西南", city: "重庆", rating: 4.4, coopCount: 21,
         history: [{ project: "重庆两江轨道配套项目", material: "螺纹钢筋", spec: "HRB400E", amount: 2190000, unitPrice: 3650, date: "2026-11-06", rating: 4.4, note: "执行中" }] }),
       sup({ id: "s5", name: "陕西秦岭水泥股份有限公司", categories: ["水泥"], region: "西北", city: "西安", rating: 4.5, coopCount: 11 }),
       sup({ id: "s6", name: "四川川防建筑防水科技有限公司", categories: ["防水材料"], region: "西南", city: "成都", rating: 3.6, coopCount: 3, perf: "一般", risk: "高", qualStatus: "异常",
-        quals: [q("营业执照", "演示-YYZZ-s6", "长期"), q("全国工业产品生产许可证", "演示-XK-s6", "2026-10-31", "已过期")],
+        quals: [q("营业执照", "ATM-YYZZ-s6", "长期"), q("全国工业产品生产许可证", "ATM-XK-s6", "2026-10-31", "已过期")],
         risks: ["生产许可证已于 2026-10-31 过期", "2026-08 一批次卷材复检不合格"] }),
       sup({ id: "s7", name: "西安长安电气成套有限公司", categories: ["机电设备"], region: "西北", city: "西安", rating: 4.2, coopCount: 4 }),
       sup({ id: "s8", name: "重庆嘉陵砂石有限公司", categories: ["砂石骨料"], region: "西南", city: "重庆", rating: 3.9, coopCount: 2, coopStatus: "待准入", perf: "一般", risk: "中" }),

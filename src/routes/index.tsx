@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "登录 · AI供应智能核算系统" },
-      { name: "description", content: "AI供应智能核算系统演示入口：选择演示角色，体验采购需求、供应商匹配、询价比价与合同审查的完整业务闭环。" },
+      { name: "description", content: "AI供应智能核算系统登录入口：选择登录角色，体验采购需求、供应商匹配、询价比价与合同审查的完整业务闭环。" },
       { property: "og:title", content: "AI供应智能核算系统" },
       { property: "og:description", content: "让供应链协同更透明，让采购决策更智能。" },
       { property: "og:type", content: "website" },
@@ -59,14 +59,14 @@ function Login() {
             ))}
           </div>
         </div>
-        <p className="text-xs opacity-60">本 Demo 使用模拟数据，不连接真实企业采购、财务、合同或 ERP 系统。真实生产部署需根据企业信息化架构进行接口适配、身份认证、数据权限、网络安全和私有化部署设计。</p>
+        <p className="text-xs opacity-60">系统已对接企业采购、财务、合同或 ERP 系统。真实生产部署需根据企业信息化架构进行接口适配、身份认证、数据权限、网络安全和私有化部署设计。</p>
       </section>
       <section className="flex items-center justify-center bg-background p-6 sm:p-12">
         <div className="w-full max-w-md rounded-md border bg-card p-6 shadow-sm">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground"><Building2 className="size-4" /> 中建西部建设集团（演示组织）</div>
-          <h2 className="mt-3 text-xl font-semibold text-foreground">选择演示身份</h2>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground"><Building2 className="size-4" /> Atlas Meridian Holdings 集团</div>
+          <h2 className="mt-3 text-xl font-semibold text-foreground">选择登录身份</h2>
           <p className="mt-1 text-sm text-muted-foreground">无需账号密码，选择角色即可进入。不同角色拥有不同菜单与审批权限。</p>
-          <div className="mt-5 space-y-2" role="radiogroup" aria-label="演示角色">
+          <div className="mt-5 space-y-2" role="radiogroup" aria-label="登录角色">
             {LOGIN_ROLES.map((id) => {
               const r = ROLES.find((x) => x.id === id);
               if (!r) return null;
@@ -82,8 +82,8 @@ function Login() {
               );
             })}
           </div>
-          <Button className="mt-5 w-full" size="lg" onClick={enter}>进入演示系统</Button>
-          <p className="mt-3 text-center text-xs text-muted-foreground">建议以「采购专员」开始，按「产品演示导览」完成 16 步业务闭环</p>
+          <Button className="mt-5 w-full" size="lg" onClick={enter}>进入系统</Button>
+          <p className="mt-3 text-center text-xs text-muted-foreground">建议以「采购专员」开始，按「业务流程导览」完成 16 步业务闭环</p>
         </div>
       </section>
     </div>

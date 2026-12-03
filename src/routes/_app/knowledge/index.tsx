@@ -40,7 +40,7 @@ function Knowledge() {
   return (
     <div>
       <PageHeader title="AI 供应链知识库" desc="企业制度、技术标准与历史案例的集中管理与智能检索；检索结果必须给出来源文档、章节与原文片段。"
-        actions={can(user?.role, "knowledge.manage") ? <Button variant="outline" onClick={() => setAdding(true)}><Upload /> 新增文档（模拟上传）</Button> : null} />
+        actions={can(user?.role, "knowledge.manage") ? <Button variant="outline" onClick={() => setAdding(true)}><Upload /> 新增文档</Button> : null} />
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
           { label: "知识文档总量", value: db.docs.length },
@@ -91,7 +91,7 @@ function Knowledge() {
           ))}
         </Panel>
         <div className="space-y-4">
-          <Panel title="AI 知识问答" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">检索增强 · 模拟</span>}>
+          <Panel title="AI 知识问答" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">检索增强</span>}>
             <p className="text-xs text-muted-foreground">回答仅基于已索引文档，并给出来源与原文引用位置；未检索到依据时不会编造答案。</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {PRESETS.map((p) => <button key={p} onClick={() => run(p)} className="rounded-sm border px-2 py-1 text-xs hover:border-brand hover:bg-accent">{p}</button>)}
@@ -130,12 +130,12 @@ function Knowledge() {
               })}
             </div>
           </Panel>
-          <Panel title="说明"><p className="text-xs leading-6 text-muted-foreground"><Library className="mr-1 inline size-3" /> AI 知识检索继承文档权限范围；未索引文档不参与检索。本模块内容为演示用虚构制度文本。<DemoTag /></p></Panel>
+          <Panel title="说明"><p className="text-xs leading-6 text-muted-foreground"><Library className="mr-1 inline size-3" /> AI 知识检索继承文档权限范围；未索引文档不参与检索。<DemoTag /></p></Panel>
         </div>
       </div>
       <Dialog open={adding} onOpenChange={setAdding}>
         <DialogContent className="sm:max-w-lg">
-          <DialogHeader><DialogTitle>新增知识文档（模拟上传）</DialogTitle><DialogDescription>演示环境不解析真实文件，仅登记文档信息与一个章节内容。</DialogDescription></DialogHeader>
+          <DialogHeader><DialogTitle>新增知识文档</DialogTitle><DialogDescription>系统登记文档信息与一个章节内容。</DialogDescription></DialogHeader>
           <div className="space-y-3">
             <Field label="文档名称 *"><input value={doc.title} onChange={(e) => setDoc({ ...doc, title: e.target.value })} className={inputCls} /></Field>
             <Field label="分类"><Select value={doc.category} onChange={(v) => setDoc({ ...doc, category: v })} options={CATS} /></Field>

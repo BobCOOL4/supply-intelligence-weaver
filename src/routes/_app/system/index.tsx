@@ -29,7 +29,7 @@ function System() {
 
   return (
     <div>
-      <PageHeader title="系统管理" desc="组织架构、用户与角色权限、审计日志。演示环境支持角色切换以测试权限差异。"
+      <PageHeader title="系统管理" desc="组织架构、用户与角色权限、审计日志。支持按角色切换以查看权限差异。"
         actions={manage ? <Button onClick={() => setForm({ data: blankUser(), isNew: true })}><Plus /> 新增用户</Button> : <span className="text-xs text-muted-foreground">仅集团管理人员可管理用户</span>} />
       <Tabs defaultValue="org" className={tabsCls}>
         <TabsList>
@@ -59,7 +59,7 @@ function System() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-muted-foreground">数据权限：组织级隔离 + 项目级权限。演示环境统一以「全部项目」范围展示。</p>
+            <p className="mt-3 text-xs text-muted-foreground">数据权限：组织级隔离 + 项目级权限。当前统一以「全部项目」范围展示。</p>
           </Panel>
         </TabsContent>
         <TabsContent value="user" className="mt-3">

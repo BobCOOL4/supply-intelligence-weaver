@@ -97,7 +97,7 @@ function Analytics() {
               </div>
             </Panel>
           </div>
-          <p className="text-xs text-muted-foreground">说明：以上成本与价格数据均为模拟数据；无历史数据的项目显示为“暂无可用历史价格数据”，系统不编造市场价格。</p>
+          <p className="text-xs text-muted-foreground">说明：无历史数据的项目显示为“暂无可用历史价格数据”，系统不编造市场价格。</p>
         </TabsContent>
         <TabsContent value="risk" className="mt-4 space-y-4">
           <div className="grid gap-4 xl:grid-cols-2">

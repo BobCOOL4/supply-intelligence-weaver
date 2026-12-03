@@ -47,7 +47,7 @@ function Dashboard() {
       <div className="flex flex-col gap-2 rounded-md border bg-card px-4 py-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="text-lg font-semibold text-foreground">您好，{user?.name}（{user ? roleLabel(user.role) : ""}）</h1>
-          <p className="mt-0.5 text-xs text-muted-foreground">当前组织：中建西部建设集团（演示组织） · 当前项目：全部项目 · 统计周期：2026-06 至今 · 数据随业务操作实时更新</p>
+          <p className="mt-0.5 text-xs text-muted-foreground">当前组织：Atlas Meridian Holdings 集团 · 当前项目：全部项目 · 统计周期：2026-06 至今 · 数据随业务操作实时更新</p>
         </div>
         <DemoTag />
       </div>

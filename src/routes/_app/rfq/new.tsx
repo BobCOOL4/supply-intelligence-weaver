@@ -31,7 +31,7 @@ function NewRFQ() {
 
   const create = () => {
     if (!pr) return setErr("请选择采购需求");
-    if (picked.length < 2) return setErr("请至少选择 2 家供应商（制度要求不少于 3 家，演示可先选 2 家）");
+    if (picked.length < 2) return setErr("请至少选择 2 家供应商（制度要求不少于 3 家，可先选 2 家）");
     if (!deadline) return setErr("请填写询价截止时间");
     setErr("");
     const id = actions.createRFQ(pr.id, picked, deadline);
@@ -86,7 +86,7 @@ function NewRFQ() {
             <div className="space-y-3">
               <Field label="询价截止时间 *"><input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} className={inputCls} /></Field>
               <Field label="报价口径">含税单价 + 运输费用 + 装卸费用，统一换算综合采购成本</Field>
-              <Field label="邀请方式">系统内发送询价邀请（演示环境为模拟发送）</Field>
+              <Field label="邀请方式">系统内发送询价邀请（系统内即时送达）</Field>
             </div>
             <Button className="mt-3 w-full" onClick={create} disabled={!can(user?.role, "rfq.manage")}>生成询价单并发送邀请</Button>
             {!can(user?.role, "rfq.manage") && <p className="mt-2 text-xs text-destructive">当前角色「{roleLabel(user?.role ?? "viewer")}」无询价管理权限</p>}

@@ -95,9 +95,9 @@ function RFQDetail() {
       <PageHeader title={`${rfq.code} · ${pr.title}`} desc={`${db.projects.find((p) => p.id === pr.projectId)?.name} · 截止 ${rfq.deadline} · 已报价 ${rfq.quotations.length}/${rfq.supplierIds.length}`}
         actions={<>
           <Button variant="outline" asChild><Link to="/rfq">返回列表</Link></Button>
-          {!rfq.invited && canManage && <Button onClick={() => { actions.sendInvites(rfq.id); toast.success("询价邀请已发送（模拟）"); }}>发送询价邀请</Button>}
+          {!rfq.invited && canManage && <Button onClick={() => { actions.sendInvites(rfq.id); toast.success("询价邀请已发送"); }}>发送询价邀请</Button>}
           {rfq.invited && rfq.status === "报价中" && canManage && <Confirm title="结束询价？" desc="结束报价收集，进入比价阶段。" onConfirm={() => { actions.closeQuoting(rfq.id); toast.success("已结束询价"); }} trigger={<Button variant="outline">结束询价</Button>} />}
-          {rfq.status === "已定标" && !contract && canManage && <Button onClick={() => { const cid = actions.generateContract(rfq.id); if (cid) { toast.success("合同草稿已生成"); navigate({ to: "/contracts/$id", params: { id: cid } }); } }}>生成模拟合同</Button>}
+          {rfq.status === "已定标" && !contract && canManage && <Button onClick={() => { const cid = actions.generateContract(rfq.id); if (cid) { toast.success("合同草稿已生成"); navigate({ to: "/contracts/$id", params: { id: cid } }); } }}>生成合同</Button>}
         </>} />
       <Panel title="询价业务闭环" className="mb-4"><Steps steps={steps} current={steps.findIndex((s) => s.status !== "已通过")} /></Panel>
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -113,7 +113,7 @@ function RFQDetail() {
           <TabsTrigger value="ai">AI 比价分析</TabsTrigger>
         </TabsList>
         <TabsContent value="quote" className="mt-3 space-y-4">
-          <Panel title="报价录入" extra={<span className="text-xs text-muted-foreground">演示：模拟供应商提交报价</span>}>
+          <Panel title="报价录入" extra={<span className="text-xs text-muted-foreground">供应商报价录入</span>}>
             <div className="grid gap-2 sm:grid-cols-4">
               <Field label="供应商 *"><Select value={form.supplierId} onChange={(v) => set("supplierId", v)} options={rfq.supplierIds.map((s) => ({ value: s, label: db.suppliers.find((x) => x.id === s)?.name ?? s }))} /></Field>
               <Field label="报价单价（含税）*"><input type="number" value={form.unitPrice || ""} onChange={(e) => set("unitPrice", Number(e.target.value))} className={inputCls} /></Field>
@@ -145,13 +145,13 @@ function RFQDetail() {
           </Panel>
         </TabsContent>
         <TabsContent value="parse" className="mt-3">
-          <Panel title="AI 报价结构化解析" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">能力模拟</span>}>
-            <p className="text-xs text-muted-foreground">模拟上传报价文件，AI 提取关键字段并给出置信度；置信度低于 80% 的字段必须人工确认后方可写入。</p>
+          <Panel title="AI 报价结构化解析" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">AI 智能</span>}>
+            <p className="text-xs text-muted-foreground">上传报价文件后，AI 提取关键字段并给出置信度；置信度低于 80% 的字段必须人工确认后方可写入。</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <Field label="对应供应商"><Select value={form.supplierId} onChange={(v) => set("supplierId", v)} options={rfq.supplierIds.map((s) => ({ value: s, label: db.suppliers.find((x) => x.id === s)?.name ?? s }))} /></Field>
               <input ref={fileRef} type="file" className="hidden" onChange={(e) => onFile(e.target.files?.[0]?.name ?? "")} />
-              <Button variant="outline" onClick={() => fileRef.current?.click()}>选择报价文件（模拟）</Button>
-              <Button variant="outline" onClick={() => onFile(`报价单-${db.suppliers.find((s) => s.id === form.supplierId)?.name ?? ""}.pdf`)}>使用演示报价文件</Button>
+              <Button variant="outline" onClick={() => fileRef.current?.click()}>选择报价文件</Button>
+              <Button variant="outline" onClick={() => onFile(`报价单-${db.suppliers.find((s) => s.id === form.supplierId)?.name ?? ""}.pdf`)}>导入报价文件</Button>
             </div>
             {parsed && (
               <div className="mt-4">
@@ -212,11 +212,11 @@ function RFQDetail() {
           </Panel>
         </TabsContent>
         <TabsContent value="ai" className="mt-3">
-          <Panel title="AI 比价分析" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">能力模拟</span>}>
+          <Panel title="AI 比价分析" extra={<span className="rounded-sm border border-info/25 bg-info-soft px-1.5 py-0.5 text-[11px] text-info">AI 智能</span>}>
             {!rfq.analyzed && (
               <div className="flex flex-wrap items-center gap-2">
                 <Button onClick={() => { actions.markAnalyzed(rfq.id); toast.success("AI 分析完成"); }}>AI 分析报价</Button>
-                <span className="text-xs text-muted-foreground">分析仅基于本询价单与系统内模拟数据，不接入外部市场价格。</span>
+                <span className="text-xs text-muted-foreground">分析仅基于本询价单与系统内业务数据，不接入外部市场价格。</span>
               </div>
             )}
             {rfq.analyzed && analysis && (
@@ -234,7 +234,7 @@ function RFQDetail() {
                   <span className="font-semibold text-brand">AI 建议：</span>{analysis.suggestion}
                   <div className="mt-2 flex gap-2">
                     <Button size="sm" onClick={() => setConfirmRec(true)} disabled={!can(user?.role, "rfq.confirm")}>人工确认采购建议</Button>
-                    <Button size="sm" variant="outline" onClick={() => toast.success("分析报告已导出（模拟）")}>导出分析报告</Button>
+                    <Button size="sm" variant="outline" onClick={() => toast.success("分析报告已导出")}>导出分析报告</Button>
                   </div>
                   {!can(user?.role, "rfq.confirm") && <p className="mt-1 text-xs text-destructive">当前角色「{roleLabel(user?.role ?? "viewer")}」无询价结果确认权限</p>}
                 </div>

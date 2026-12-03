@@ -52,7 +52,7 @@ function RFQList() {
                 <td className={tdCls}>
                   <div className="flex gap-2">
                     <Button variant="outline" size="sm" asChild><Link to="/rfq/$id" params={{ id: r.id }}>查看详情</Link></Button>
-                    {!r.invited && can(user?.role, "rfq.manage") && <Button variant="outline" size="sm" onClick={() => { actions.sendInvites(r.id); toast.success("询价邀请已发送（模拟）"); }}>发送询价邀请</Button>}
+                    {!r.invited && can(user?.role, "rfq.manage") && <Button variant="outline" size="sm" onClick={() => { actions.sendInvites(r.id); toast.success("询价邀请已发送"); }}>发送询价邀请</Button>}
                     {r.invited && r.status === "报价中" && can(user?.role, "rfq.manage") && <Confirm title="结束询价？" desc="结束报价收集，进入比价阶段。已提交的报价仍可分析。" onConfirm={() => { actions.closeQuoting(r.id); toast.success("已结束询价"); }}
                       trigger={<Button variant="outline" size="sm">结束询价</Button>} />}
                   </div>
