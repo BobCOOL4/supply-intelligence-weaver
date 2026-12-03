@@ -1,29 +1,136 @@
-# Welcome to your Lovable project
+# AI供应智能核算系统
 
-This project was built with [Lovable](https://lovable.dev).
+> 让供应链协同更透明，让采购决策更智能。
+> Construction Supply Chain Intelligence Platform
 
-## Build with Lovable
+## 一、项目简介
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+AI供应智能核算系统是一套面向大型工程建设及制造企业的 AI 供应链协同平台。通过采购需求标准化、供应商智能匹配、询价比价、合同风险审查和企业知识管理，帮助企业提升供应链业务协同效率和管理透明度。
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+产品采用 AI 与规则引擎协同的设计方式：AI 负责理解、提取、分析和辅助决策，关键业务规则由确定性逻辑执行，重要决策由授权人员审核确认。
 
-## Development
+## 二、产品定位
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+- **目标客户**：大型工程建设集团、国有企业、大型制造企业。
+- **解决的核心问题**：采购需求分散不规范、物资规格与计量口径不统一、供应商数据分散、询价报价难以统一比较、合同审核工作量大、企业制度与历史案例检索困难、管理层缺乏实时运营视图。
+- **产品原则**：AI 是业务辅助工具而非决策者；涉及价格、供应商准入、合同审批等关键业务必须经规则与人工审核；所有重要操作留痕；不允许 AI 编造资质、报价、成交记录与合同条款；数据遵循权限隔离与最小权限原则。
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## 三、核心功能
+
+| 模块 | 说明 |
+| --- | --- |
+| 供应链运营驾驶舱 | 8 项核心指标、6 类业务图表、业务动态与快捷操作，指标可点击进入对应业务列表 |
+| 采购需求管理 | 需求列表（搜索/状态/项目/分类/日期筛选、分页）、新增与编辑表单、AI 需求标准化助手、需求详情与审批流 |
+| 供应商管理中心 | 供应商档案、资质材料、合作记录、风险记录、新增与修改、AI 供应商匹配（匹配分、匹配原因、需人工核实项） |
+| 智能询价与比价中心 | 创建询价、发送询价邀请、供应商报价录入、AI 报价结构化（含字段置信度与人工确认）、同口径比价表、AI 比价分析、采购建议人工确认 |
+| 合同与风险管理 | 合同台账、合同正文与条款编辑、AI 合同审查（风险类型/等级/原文/原因/建议/确认状态）、条款定位、五级审核流程 |
+| AI 供应链知识库 | 文档分类管理、索引状态、AI 知识问答（来源文档、章节、原文引用位置、权限继承） |
+| 数据分析中心 | 采购分析、供应商分析、成本分析、风险分析，图表可点击进入业务详情 |
+| 流程审批中心 | 我的待办、我发起的、已处理、已驳回、抄送我的；通过/驳回/补充材料与审批意见 |
+| 系统管理 | 组织架构、用户管理、角色权限（7 种预设角色）、审计日志 |
+| 全局 AI 助手 | 右下角「智链助手」，结合当前模拟业务数据回答，并标注数据依据 |
+
+## 四、产品架构
+
+```text
+登录 / 角色切换
+      |
+      v
+主导航（9 个模块） ── 顶部：组织、项目范围、全局搜索、消息通知、帮助中心、演示角色
+      |
+      +-- 驾驶舱（指标 / 图表 / 动态 / 快捷操作）
+      +-- 采购需求 ──> 审批流程 ──> 供应商匹配 ──> 询价单 ──> 报价 ──> 比价 ──> AI 分析
+      |                                                                     |
+      +-- 知识库 / 数据分析 / 审批中心 / 系统管理                              v
+                                                     人工确认建议 ──> 合同 ──> AI 审查 ──> 审核 ──> 驾驶舱更新
 ```
 
-## Built with
+统一数据管理层（`src/lib/demo/`）承载全部实体与业务动作：Organization、Department、User、Role、Project、Material、PurchaseRequest、Supplier、SupplierQualification、RFQ、SupplierQuotation、Contract、Approval、KnowledgeDocument、RiskRecord、AuditLog。
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## 五、技术栈
+
+- React 19 + TypeScript
+- TanStack Start / TanStack Router（文件路由）
+- Vite
+- Tailwind CSS v4（设计令牌集中在 `src/styles.css`）
+- shadcn/ui 组件库
+- Lucide Icons
+- Recharts 图表
+- 数据持久化：浏览器 LocalStorage
+
+## 六、目录结构
+
+```text
+src/
+├─ components/
+│  ├─ biz/            业务通用组件（shell 主框架、assistant 智链助手、common 表格与状态标签、charts 图表、supplier-form）
+│  └─ ui/             shadcn 基础组件
+├─ lib/
+│  ├─ demo/
+│  │  ├─ types.ts     数据实体定义
+│  │  ├─ seed.ts      统一模拟数据（含演示案例与三组预置报价）
+│  │  ├─ store.ts     状态管理、业务动作、审批流转、审计留痕、LocalStorage 持久化
+│  │  ├─ ai.ts        需求解析、供应商匹配、报价结构化、比价分析、合同审查、知识检索（规则模拟）
+│  │  ├─ calc.ts      同口径成本与金额换算
+│  │  └─ roles.ts     角色、菜单与操作权限、敏感字段脱敏
+│  └─ utils.ts
+├─ routes/
+│  ├─ index.tsx       登录与产品介绍
+│  ├─ _app.tsx        系统框架（侧边栏、顶部栏、页脚、AI 助手）
+│  └─ _app/           dashboard / requests / suppliers / rfq / contracts / knowledge / analytics / approvals / system / tour
+└─ test/              计算规则与路由测试
+```
+
+## 七、本地运行方法
+
+```bash
+bun install
+bun run dev        # 本地开发预览
+bun run build      # 生产构建
+bun run test       # 运行测试
+```
+
+## 八、演示账号说明
+
+系统首次打开进入登录页，选择演示角色即可进入，无需账号密码。顶部可随时切换角色以测试权限差异。
+
+| 演示角色 | 主要权限 |
+| --- | --- |
+| 集团管理人员 | 全部菜单、合同最终审批、系统管理 |
+| 采购经理 | 审批采购需求、确认询价结果、采购部门合同审核 |
+| 采购专员 | 创建需求、发起询价、录入报价、生成合同 |
+| 供应商管理员 | 供应商档案与准入管理 |
+| 法务人员 | 合同法务审核 |
+| 项目负责人 | 提报并审核本项目采购需求 |
+| 普通查看人员 | 只读查看驾驶舱、知识库与数据分析 |
+
+## 九、模拟数据说明
+
+- 全部企业、人员、项目、报价、合同与制度文本均为**虚构演示数据**，界面持续显示「模拟数据」标识。
+- 演示案例：成都某工程项目商品混凝土采购（C40、2000m³、7 天交付、3 家供应商）。
+- 预置供应商：成都华建建材有限公司、四川宏远混凝土有限公司、成都兴业新材料有限公司；三组报价在税率、运输费用、付款条件、交付周期与技术偏差上刻意设置差异。
+- 数据一致性：综合采购成本 = 含税单价 × 数量 + 运输费用 + 装卸费用；合同金额取自已确认报价；月度采购金额、供应商合作次数随业务动作同步变化。
+- 数据保存在浏览器 LocalStorage，刷新不丢失；页脚「重置演示数据」可恢复初始演示数据。
+
+## 十、功能完成情况
+
+- 9 个核心模块全部可进入、可操作，详情页、表单、弹窗与抽屉完整。
+- 十六步业务演示闭环可在系统中连续点击完成：创建需求 → AI 解析 → 确认参数 → 提交审批 → 审批通过 → 匹配供应商 → 创建询价并邀请 → 三家报价 → 报价结构化 → AI 分析 → 同口径比价 → 人工确认建议 → 生成合同 → AI 合同审查 → 多角色审核 → 驾驶舱更新。
+- 筛选、搜索、分页、表单校验、二次确认、空数据状态、操作反馈均已实现。
+- 跨模块数据联动：需求 → 询价 → 报价 → 建议 → 合同 → 审批 → 驾驶舱。
+- 角色权限：菜单可见性、按钮可操作性、审批节点权限、敏感字段脱敏、知识库检索权限继承。
+
+## 十一、当前限制
+
+- 本 Demo 使用模拟数据，不连接真实企业采购、财务、合同或 ERP 系统。
+- AI 能力（需求解析、供应商匹配、报价结构化、比价分析、合同审查、知识问答）由前端规则引擎模拟，未接入真实大模型，输出仅基于输入文本与系统内模拟数据。
+- 文件上传与下载为模拟操作，不解析真实文件内容。
+- 组织级与项目级数据隔离在演示环境中以统一范围展示，未实现真实多租户隔离。
+
+## 十二、后续可扩展方向
+
+- 接入真实大模型与向量检索，替换规则模拟的 AI 能力。
+- 对接 ERP、财务与合同系统，打通主数据与单据流。
+- 引入真实身份认证、组织级权限模型与电子签章。
+- 增加报价澄清与多轮谈判、供应商绩效评估模型、价格预测与预警。
+- 私有化部署、接口适配、网络安全与审计合规设计。

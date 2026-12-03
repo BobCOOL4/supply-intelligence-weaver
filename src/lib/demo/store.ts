@@ -100,19 +100,22 @@ export const actions = {
     });
   },
 
-  savePR(input: Omit<PurchaseRequest, "id" | "code" | "status" | "createdAt" | "logs" | "attachments"> & { id?: string }, submit: boolean): string {
+  savePR(input: Omit<PurchaseRequest, "id" | "code" | "status" | "createdAt" | "logs" | "attachments" | "aiRecord"> & { id?: string | undefined; aiRecord?: string | undefined }, submit: boolean): string {
     let id = input.id ?? "";
     update((d) => {
       const u = me(d);
+      const { aiRecord, ...rest } = input;
       const existing = d.requests.find((r) => r.id === input.id);
       if (existing) {
-        Object.assign(existing, input);
+        Object.assign(existing, rest);
+        if (aiRecord !== undefined) existing.aiRecord = aiRecord;
         existing.logs.push({ at: now(), user: u?.name ?? "", action: "修改采购需求" });
         audit(d, "采购需求", `修改采购需求 ${existing.code}`);
       } else {
         id = nid(d, "pr");
-        const pr: PurchaseRequest = { ...input, id, code: `XQ-${new Date().getFullYear()}-${1100 + d.seq}`, status: "草稿", createdAt: now(), attachments: [], logs: [{ at: now(), user: u?.name ?? "", action: "创建采购需求" }] };
-        if (input.aiRecord) pr.logs.push({ at: now(), user: "AI 需求标准化助手", action: "结构化解析，经人工确认后填入" });
+        const pr: PurchaseRequest = { ...rest, id, code: `XQ-${new Date().getFullYear()}-${1100 + d.seq}`, status: "草稿", createdAt: now(), attachments: [], logs: [{ at: now(), user: u?.name ?? "", action: "创建采购需求" }] };
+        if (aiRecord !== undefined) pr.aiRecord = aiRecord;
+        if (aiRecord) pr.logs.push({ at: now(), user: "AI 需求标准化助手", action: "结构化解析，经人工确认后填入" });
         d.requests.unshift(pr);
         audit(d, "采购需求", `新增采购需求 ${pr.code}`);
       }

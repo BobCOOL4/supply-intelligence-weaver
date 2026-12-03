@@ -46,7 +46,7 @@ export function PageHeader({ title, desc, actions }: { title: string; desc?: str
     </div>
   );
 }
-export function Panel({ title, extra, children, className, bodyClass }: { title?: ReactNode; extra?: ReactNode; children: ReactNode; className?: string; bodyClass?: string }) {
+export function Panel({ title, extra, children, className, bodyClass }: { title?: ReactNode; extra?: ReactNode; children: ReactNode; className?: string | undefined; bodyClass?: string | undefined }) {
   return (
     <section className={cn("rounded-md border bg-card", className)}>
       {title && (
@@ -110,6 +110,7 @@ export function Pager({ page, pages, total, setPage }: { page: number; pages: nu
 }
 
 export const inputCls = "h-9 w-full rounded-md border border-input bg-card px-2.5 text-sm outline-hidden focus:border-ring focus:ring-1 focus:ring-ring";
+export const tabsCls = "w-full";
 export function Select({ value, onChange, options, className, placeholder, ...rest }: { value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]; className?: string; placeholder?: string; "aria-label"?: string }) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value)} className={cn(inputCls, "pr-7", className)} {...rest}>

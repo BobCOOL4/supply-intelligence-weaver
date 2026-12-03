@@ -172,7 +172,9 @@ const ROLE_SCOPES: Record<RoleId, KnowledgeDocument["scope"][]> = {
 };
 export function searchKnowledge(q: string, db: DB, role: RoleId | undefined) {
   const scopes = role ? ROLE_SCOPES[role] : ["全集团"];
-  const terms = Array.from(new Set((q.match(/C\d{2}|[\u4e00-\u9fa5]{2}/g) ?? []).concat(q.match(/[\u4e00-\u9fa5]{2,4}/g) ?? [])));
+  const terms: string[] = [];
+  for (const m of q.match(/C\d{2}|[\u4e00-\u9fa5]{2}/g) ?? []) if (!terms.includes(m)) terms.push(m);
+  for (const m of q.match(/[\u4e00-\u9fa5]{2,4}/g) ?? []) if (!terms.includes(m)) terms.push(m);
   const stop = new Set(["需要", "哪些", "重点", "什么", "时候", "要求", "查询", "相关", "规定", "企业", "如何"]);
   const hits: { doc: KnowledgeDocument; no: string; title: string; content: string; score: number }[] = [];
   let hidden = 0;

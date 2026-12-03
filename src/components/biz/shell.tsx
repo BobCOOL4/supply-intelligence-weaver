@@ -141,7 +141,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
         <div className="border-b bg-warning-soft px-5 py-1 text-xs text-warning">演示环境 · 本系统使用模拟数据，不连接真实企业采购、财务、合同或 ERP 系统</div>
         <main className="flex-1 p-3 sm:p-5">{children}</main>
-        <footer className="flex flex-wrap items-center justify-between gap-2 border-t bg-card px-5 py-2 text-xs text-muted-foreground">
+        <footer className="flex flex-wrap items-center justify-between gap-2 border-t bg-card px-5 py-2 pr-44 text-xs text-muted-foreground">
           <span>AI供应智能核算系统 V1.0 Demo · 数据更新时间：实时（本地模拟）· 系统状态：<span className="text-success">正常</span></span>
           <Confirm title="重置演示数据？" desc="将清除所有新增和修改的数据，恢复为初始演示数据。此操作不可撤销。" danger onConfirm={() => { actions.reset(); toast.success("演示数据已重置"); }}
             trigger={<button className="flex items-center gap-1 hover:text-foreground"><RotateCcw className="size-3" /> 重置演示数据</button>} />

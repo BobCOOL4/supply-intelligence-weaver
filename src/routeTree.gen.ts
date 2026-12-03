@@ -12,6 +12,21 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppTourRouteImport } from './routes/_app/tour'
+import { Route as AppAnalyticsIndexRouteImport } from './routes/_app/analytics/index'
+import { Route as AppApprovalsIndexRouteImport } from './routes/_app/approvals/index'
+import { Route as AppContractsIndexRouteImport } from './routes/_app/contracts/index'
+import { Route as AppContractsIdRouteImport } from './routes/_app/contracts/$id'
+import { Route as AppKnowledgeIndexRouteImport } from './routes/_app/knowledge/index'
+import { Route as AppRequestsIndexRouteImport } from './routes/_app/requests/index'
+import { Route as AppRequestsIdRouteImport } from './routes/_app/requests/$id'
+import { Route as AppRequestsNewRouteImport } from './routes/_app/requests/new'
+import { Route as AppRfqIndexRouteImport } from './routes/_app/rfq/index'
+import { Route as AppRfqIdRouteImport } from './routes/_app/rfq/$id'
+import { Route as AppRfqNewRouteImport } from './routes/_app/rfq/new'
+import { Route as AppSuppliersIndexRouteImport } from './routes/_app/suppliers/index'
+import { Route as AppSuppliersIdRouteImport } from './routes/_app/suppliers/$id'
+import { Route as AppSystemIndexRouteImport } from './routes/_app/system/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -27,27 +42,200 @@ const AppDashboardRoute = AppDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTourRoute = AppTourRouteImport.update({
+  id: '/tour',
+  path: '/tour',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAnalyticsIndexRoute = AppAnalyticsIndexRouteImport.update({
+  id: '/analytics/',
+  path: '/analytics/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsIndexRoute = AppApprovalsIndexRouteImport.update({
+  id: '/approvals/',
+  path: '/approvals/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContractsIndexRoute = AppContractsIndexRouteImport.update({
+  id: '/contracts/',
+  path: '/contracts/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppContractsIdRoute = AppContractsIdRouteImport.update({
+  id: '/contracts/$id',
+  path: '/contracts/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppKnowledgeIndexRoute = AppKnowledgeIndexRouteImport.update({
+  id: '/knowledge/',
+  path: '/knowledge/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsIndexRoute = AppRequestsIndexRouteImport.update({
+  id: '/requests/',
+  path: '/requests/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsIdRoute = AppRequestsIdRouteImport.update({
+  id: '/requests/$id',
+  path: '/requests/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsNewRoute = AppRequestsNewRouteImport.update({
+  id: '/requests/new',
+  path: '/requests/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRfqIndexRoute = AppRfqIndexRouteImport.update({
+  id: '/rfq/',
+  path: '/rfq/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRfqIdRoute = AppRfqIdRouteImport.update({
+  id: '/rfq/$id',
+  path: '/rfq/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRfqNewRoute = AppRfqNewRouteImport.update({
+  id: '/rfq/new',
+  path: '/rfq/new',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSuppliersIndexRoute = AppSuppliersIndexRouteImport.update({
+  id: '/suppliers/',
+  path: '/suppliers/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSuppliersIdRoute = AppSuppliersIdRouteImport.update({
+  id: '/suppliers/$id',
+  path: '/suppliers/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSystemIndexRoute = AppSystemIndexRouteImport.update({
+  id: '/system/',
+  path: '/system/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardRoute
+  '/tour': typeof AppTourRoute
+  '/contracts/$id': typeof AppContractsIdRoute
+  '/requests/$id': typeof AppRequestsIdRoute
+  '/requests/new': typeof AppRequestsNewRoute
+  '/rfq/$id': typeof AppRfqIdRoute
+  '/rfq/new': typeof AppRfqNewRoute
+  '/suppliers/$id': typeof AppSuppliersIdRoute
+  '/analytics/': typeof AppAnalyticsIndexRoute
+  '/approvals/': typeof AppApprovalsIndexRoute
+  '/contracts/': typeof AppContractsIndexRoute
+  '/knowledge/': typeof AppKnowledgeIndexRoute
+  '/requests/': typeof AppRequestsIndexRoute
+  '/rfq/': typeof AppRfqIndexRoute
+  '/suppliers/': typeof AppSuppliersIndexRoute
+  '/system/': typeof AppSystemIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof AppDashboardRoute
+  '/tour': typeof AppTourRoute
+  '/contracts/$id': typeof AppContractsIdRoute
+  '/requests/$id': typeof AppRequestsIdRoute
+  '/requests/new': typeof AppRequestsNewRoute
+  '/rfq/$id': typeof AppRfqIdRoute
+  '/rfq/new': typeof AppRfqNewRoute
+  '/suppliers/$id': typeof AppSuppliersIdRoute
+  '/analytics': typeof AppAnalyticsIndexRoute
+  '/approvals': typeof AppApprovalsIndexRoute
+  '/contracts': typeof AppContractsIndexRoute
+  '/knowledge': typeof AppKnowledgeIndexRoute
+  '/requests': typeof AppRequestsIndexRoute
+  '/rfq': typeof AppRfqIndexRoute
+  '/suppliers': typeof AppSuppliersIndexRoute
+  '/system': typeof AppSystemIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/_app/dashboard': typeof AppDashboardRoute
+  '/_app/tour': typeof AppTourRoute
+  '/_app/contracts/$id': typeof AppContractsIdRoute
+  '/_app/requests/$id': typeof AppRequestsIdRoute
+  '/_app/requests/new': typeof AppRequestsNewRoute
+  '/_app/rfq/$id': typeof AppRfqIdRoute
+  '/_app/rfq/new': typeof AppRfqNewRoute
+  '/_app/suppliers/$id': typeof AppSuppliersIdRoute
+  '/_app/analytics/': typeof AppAnalyticsIndexRoute
+  '/_app/approvals/': typeof AppApprovalsIndexRoute
+  '/_app/contracts/': typeof AppContractsIndexRoute
+  '/_app/knowledge/': typeof AppKnowledgeIndexRoute
+  '/_app/requests/': typeof AppRequestsIndexRoute
+  '/_app/rfq/': typeof AppRfqIndexRoute
+  '/_app/suppliers/': typeof AppSuppliersIndexRoute
+  '/_app/system/': typeof AppSystemIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/tour'
+    | '/contracts/$id'
+    | '/requests/$id'
+    | '/requests/new'
+    | '/rfq/$id'
+    | '/rfq/new'
+    | '/suppliers/$id'
+    | '/analytics/'
+    | '/approvals/'
+    | '/contracts/'
+    | '/knowledge/'
+    | '/requests/'
+    | '/rfq/'
+    | '/suppliers/'
+    | '/system/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard'
-  id: '__root__' | '/' | '/_app' | '/_app/dashboard'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/tour'
+    | '/contracts/$id'
+    | '/requests/$id'
+    | '/requests/new'
+    | '/rfq/$id'
+    | '/rfq/new'
+    | '/suppliers/$id'
+    | '/analytics'
+    | '/approvals'
+    | '/contracts'
+    | '/knowledge'
+    | '/requests'
+    | '/rfq'
+    | '/suppliers'
+    | '/system'
+  id:
+    | '__root__'
+    | '/'
+    | '/_app'
+    | '/_app/dashboard'
+    | '/_app/tour'
+    | '/_app/contracts/$id'
+    | '/_app/requests/$id'
+    | '/_app/requests/new'
+    | '/_app/rfq/$id'
+    | '/_app/rfq/new'
+    | '/_app/suppliers/$id'
+    | '/_app/analytics/'
+    | '/_app/approvals/'
+    | '/_app/contracts/'
+    | '/_app/knowledge/'
+    | '/_app/requests/'
+    | '/_app/rfq/'
+    | '/_app/suppliers/'
+    | '/_app/system/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -78,15 +266,150 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDashboardRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/tour': {
+      id: '/_app/tour'
+      path: '/tour'
+      fullPath: '/tour'
+      preLoaderRoute: typeof AppTourRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/analytics/': {
+      id: '/_app/analytics/'
+      path: '/analytics'
+      fullPath: '/analytics/'
+      preLoaderRoute: typeof AppAnalyticsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/approvals/': {
+      id: '/_app/approvals/'
+      path: '/approvals'
+      fullPath: '/approvals/'
+      preLoaderRoute: typeof AppApprovalsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/contracts/': {
+      id: '/_app/contracts/'
+      path: '/contracts'
+      fullPath: '/contracts/'
+      preLoaderRoute: typeof AppContractsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/contracts/$id': {
+      id: '/_app/contracts/$id'
+      path: '/contracts/$id'
+      fullPath: '/contracts/$id'
+      preLoaderRoute: typeof AppContractsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/knowledge/': {
+      id: '/_app/knowledge/'
+      path: '/knowledge'
+      fullPath: '/knowledge/'
+      preLoaderRoute: typeof AppKnowledgeIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests/': {
+      id: '/_app/requests/'
+      path: '/requests'
+      fullPath: '/requests/'
+      preLoaderRoute: typeof AppRequestsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests/$id': {
+      id: '/_app/requests/$id'
+      path: '/requests/$id'
+      fullPath: '/requests/$id'
+      preLoaderRoute: typeof AppRequestsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/requests/new': {
+      id: '/_app/requests/new'
+      path: '/requests/new'
+      fullPath: '/requests/new'
+      preLoaderRoute: typeof AppRequestsNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rfq/': {
+      id: '/_app/rfq/'
+      path: '/rfq'
+      fullPath: '/rfq/'
+      preLoaderRoute: typeof AppRfqIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rfq/$id': {
+      id: '/_app/rfq/$id'
+      path: '/rfq/$id'
+      fullPath: '/rfq/$id'
+      preLoaderRoute: typeof AppRfqIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/rfq/new': {
+      id: '/_app/rfq/new'
+      path: '/rfq/new'
+      fullPath: '/rfq/new'
+      preLoaderRoute: typeof AppRfqNewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/suppliers/': {
+      id: '/_app/suppliers/'
+      path: '/suppliers'
+      fullPath: '/suppliers/'
+      preLoaderRoute: typeof AppSuppliersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/suppliers/$id': {
+      id: '/_app/suppliers/$id'
+      path: '/suppliers/$id'
+      fullPath: '/suppliers/$id'
+      preLoaderRoute: typeof AppSuppliersIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/system/': {
+      id: '/_app/system/'
+      path: '/system'
+      fullPath: '/system/'
+      preLoaderRoute: typeof AppSystemIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
+  AppTourRoute: typeof AppTourRoute
+  AppContractsIdRoute: typeof AppContractsIdRoute
+  AppRequestsIdRoute: typeof AppRequestsIdRoute
+  AppRequestsNewRoute: typeof AppRequestsNewRoute
+  AppRfqIdRoute: typeof AppRfqIdRoute
+  AppRfqNewRoute: typeof AppRfqNewRoute
+  AppSuppliersIdRoute: typeof AppSuppliersIdRoute
+  AppAnalyticsIndexRoute: typeof AppAnalyticsIndexRoute
+  AppApprovalsIndexRoute: typeof AppApprovalsIndexRoute
+  AppContractsIndexRoute: typeof AppContractsIndexRoute
+  AppKnowledgeIndexRoute: typeof AppKnowledgeIndexRoute
+  AppRequestsIndexRoute: typeof AppRequestsIndexRoute
+  AppRfqIndexRoute: typeof AppRfqIndexRoute
+  AppSuppliersIndexRoute: typeof AppSuppliersIndexRoute
+  AppSystemIndexRoute: typeof AppSystemIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
+  AppTourRoute: AppTourRoute,
+  AppContractsIdRoute: AppContractsIdRoute,
+  AppRequestsIdRoute: AppRequestsIdRoute,
+  AppRequestsNewRoute: AppRequestsNewRoute,
+  AppRfqIdRoute: AppRfqIdRoute,
+  AppRfqNewRoute: AppRfqNewRoute,
+  AppSuppliersIdRoute: AppSuppliersIdRoute,
+  AppAnalyticsIndexRoute: AppAnalyticsIndexRoute,
+  AppApprovalsIndexRoute: AppApprovalsIndexRoute,
+  AppContractsIndexRoute: AppContractsIndexRoute,
+  AppKnowledgeIndexRoute: AppKnowledgeIndexRoute,
+  AppRequestsIndexRoute: AppRequestsIndexRoute,
+  AppRfqIndexRoute: AppRfqIndexRoute,
+  AppSuppliersIndexRoute: AppSuppliersIndexRoute,
+  AppSystemIndexRoute: AppSystemIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
