@@ -1,4 +1,4 @@
-# AI供应智能核算系统
+# AI供应智能核算系统  https://supply-intelligence-weaver.lovable.app
 
 > 让供应链协同更透明，让采购决策更智能。
 > Construction Supply Chain Intelligence Platform
